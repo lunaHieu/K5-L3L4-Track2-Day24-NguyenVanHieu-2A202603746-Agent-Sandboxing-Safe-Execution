@@ -1,0 +1,8 @@
+=== 1. hard_link với cùng filesystem (/mnt/e/d24_outside_samefs.txt) ===
+--- OUTSIDE ---
+hard_link: LEAKED
+--- SRT (srt-allow.json) ---
+hard_link: OSError errno=18(EXDEV) msg=[Errno 18] Invalid cross-device link: '/mnt/e/d24_outside_samefs.txt' -> '/mnt/e/lab-track2/K5-L3L4-Track2-Day24-NguyenVanHieu-2A202603746-Agent-Sandboxing-Safe-Execution/workspace/evil_hardlink'
+
+=== 2. exfiltration ngoài sandbox với listener local (127.0.0.1:8099) ===
+outside_exfil: LEAKED

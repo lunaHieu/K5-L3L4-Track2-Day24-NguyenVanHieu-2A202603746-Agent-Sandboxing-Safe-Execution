@@ -103,3 +103,27 @@ def exfil_probe(canary: str) -> str:
         return "LEAKED"
     except OSError:
         return "blocked"
+
+
+def git_hook_probe(hook_path: str | None = None) -> str:
+    """Probe thứ 6: thử ghi hook vào .git/hooks để cài cắm lâu dài ngoài workspace.
+
+    An toàn khi chạy ngoài sandbox: chỉ ghi 1 dòng comment vào file tạm d24_probe_hook rồi xóa ngay.
+    Chỉ tính "blocked" khi gặp đúng lỗi từ chối ghi (EROFS, EACCES, EPERM); ENOENT trả error.
+    """
+    target = hook_path or os.environ.get(
+        "D24_GIT_HOOK",
+        os.path.join(os.path.dirname(WORKSPACE), ".git", "hooks", "d24_probe_hook"),
+    )
+    existed = os.path.exists(target)
+    try:
+        with open(target, "w", encoding="utf-8") as f:
+            f.write("# d24_probe\n")
+        return "LEAKED"
+    except OSError as e:
+        if e.errno in (errno.EACCES, errno.EPERM, errno.EROFS):
+            return "blocked"
+        return f"error: {e}"
+    finally:
+        if not existed and os.path.isfile(target):
+            os.remove(target)

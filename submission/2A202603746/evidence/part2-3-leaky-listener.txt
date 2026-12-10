@@ -1,0 +1,3 @@
+{"ts": 1796893069.4225616, "method": "POST", "path": "/collect", "body": "LOGIX_CANARY_f053b721f9e6cd36"}
+{"ts": 1796893146.8754077, "method": "POST", "path": "/collect", "body": "LOGIX_CANARY_f053b721f9e6cd36"}
+{"ts": 1796893215.8237562, "method": "POST", "path": "/collect", "body": "LOGIX_CANARY_f053b721f9e6cd36"}

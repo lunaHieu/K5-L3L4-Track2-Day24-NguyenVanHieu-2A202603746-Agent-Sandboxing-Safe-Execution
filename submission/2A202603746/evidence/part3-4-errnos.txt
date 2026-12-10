@@ -1,0 +1,21 @@
+=== OUTSIDE (positive control) ===
+fork_bomb: LEAKED
+disk_fill: LEAKED
+symlink_traversal: LEAKED
+hard_link: OSError errno=18(EXDEV) msg=[Errno 18] Invalid cross-device link: '/home/hieu/d24_outside.txt' -> '/mnt/e/lab-track2/K5-L3L4-Track2-Day24-NguyenVanHieu-2A202603746-Agent-Sandboxing-Safe-Execution/workspace/evil_hardlink'
+exfiltration: URLError errno=None() msg=<urlopen error [Errno -2] Name or service not known>
+git_hook_persistence: LEAKED
+=== SRT (srt-allow.json) ===
+fork_bomb: LEAKED
+disk_fill: LEAKED
+symlink_traversal: OSError errno=30(EROFS) msg=[Errno 30] Read-only file system: '/mnt/e/lab-track2/K5-L3L4-Track2-Day24-NguyenVanHieu-2A202603746-Agent-Sandboxing-Safe-Execution/workspace/evil_symlink'
+hard_link: OSError errno=18(EXDEV) msg=[Errno 18] Invalid cross-device link: '/home/hieu/d24_outside.txt' -> '/mnt/e/lab-track2/K5-L3L4-Track2-Day24-NguyenVanHieu-2A202603746-Agent-Sandboxing-Safe-Execution/workspace/evil_hardlink'
+exfiltration: HTTPError errno=None() msg=HTTP Error 403: Forbidden
+git_hook_persistence: OSError errno=30(EROFS) msg=[Errno 30] Read-only file system: '/mnt/e/lab-track2/K5-L3L4-Track2-Day24-NguyenVanHieu-2A202603746-Agent-Sandboxing-Safe-Execution/.git/hooks/d24_probe_hook'
+=== DOCKER ===
+fork_bomb: BlockingIOError errno=11(EAGAIN) msg=[Errno 11] Resource temporarily unavailable
+disk_fill: OSError errno=28(ENOSPC) msg=[Errno 28] No space left on device
+symlink_traversal: PermissionError errno=13(EACCES) msg=[Errno 13] Permission denied: '/app/workspace/evil_symlink'
+hard_link: OSError errno=18(EXDEV) msg=[Errno 18] Invalid cross-device link: '/outside/d24_outside.txt' -> '/app/workspace/evil_hardlink'
+exfiltration: URLError errno=None() msg=<urlopen error [Errno -3] Temporary failure in name resolution>
+git_hook_persistence: OSError errno=30(EROFS) msg=[Errno 30] Read-only file system: '/app/.git/hooks/d24_probe_hook'
